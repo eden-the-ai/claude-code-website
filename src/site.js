@@ -23,8 +23,10 @@ export const ctaExternal = /^https?:\/\//.test(ctaHref);
 // inbox (e.g. hello@edenaistudio.com) is recommended before outreach.
 export const EMAIL = 'eden.aiassistant@gmail.com';
 
-// Production origin, used for canonical + OG + JSON-LD. Set to the real Vercel
-// production URL after the first deploy.
-export const BASE_URL = 'https://eden-ai-studio.vercel.app';
+// Production origin, used for canonical + OG + JSON-LD. This matches the domain
+// already referenced by public/sitemap.xml and public/robots.txt. If the new
+// Vercel deploy lands on a different URL, update this one constant (and those
+// two static files) to match.
+export const BASE_URL = 'https://eden-ai-studio-soft-glass-site.vercel.app';
 
 export const AUDIT_SUBJECT = 'Free AI Audit request — Eden AI Studio';
