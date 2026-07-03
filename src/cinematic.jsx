@@ -16,40 +16,14 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Calendar, CircleDot, Globe2, Inbox, LayoutDashboard, MailCheck, MoveHorizontal, Sparkles, WandSparkles, Workflow } from 'lucide-react';
 import { services as dataServices, problems, packages, dashboardMetrics } from './data';
 import { CTA_LABEL, ctaHref, ctaExternal } from './site';
+import { scrollTo, prefersReduced } from './smooth';
 
 gsap.registerPlugin(ScrollTrigger);
-
-// ---------------------------------------------------------------------------
-// Smooth scroll (global). Kept here so the Lenis <-> ScrollTrigger sync lives
-// next to the animations that depend on it. main.jsx calls useSmoothScroll()
-// once at the app root and scrollTo() on route changes.
-// ---------------------------------------------------------------------------
-let lenis = null;
-const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export function scrollTo(target, opts = {}) {
-  if (lenis) lenis.scrollTo(target, opts);
-  else if (typeof target === 'number') window.scrollTo({ top: target, behavior: opts.immediate ? 'auto' : 'smooth' });
-  else if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
-}
-
-export function useSmoothScroll() {
-  useEffect(() => {
-    if (typeof window === 'undefined' || prefersReduced()) return; // native scroll for reduced motion
-    lenis = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    const raf = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; };
-  }, []);
-}
 
 // A CTA button that respects the "one label everywhere" + booking-link rules.
 function Cta({ label = CTA_LABEL, variant = 'primary', className = '', icon = true }) {
